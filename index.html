@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONNECT</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f5f5f5;
+  color:#171717;
+  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+main{width:100%;max-width:390px}
+header{font-size:19px;font-weight:700;letter-spacing:2px;margin-bottom:65px}
+h1{font-size:34px;letter-spacing:-1.5px;margin:0 0 12px}
+p{color:#777;font-size:14px;line-height:1.6}
+.card{background:white;border:1px solid #e8e8e8;border-radius:16px;padding:22px;margin-top:30px}
+button{
+  width:100%;border:0;border-radius:10px;
+  padding:16px;background:#171717;color:white;
+  font-size:15px;font-weight:600;margin-top:15px;
+}
+button:active{opacity:.7}
+.status{margin-top:20px;font-size:13px;color:#777}
+footer{text-align:center;color:#aaa;font-size:11px;margin-top:55px}
+</style>
+</head>
+<body>
+<main>
+<header>CONNECT</header>
+<h1>Два устройства.<br>Одна связь.</h1>
+<p>Создай одноразовую ссылку для подтверждения подключения второго устройства.</p>
+<section class="card">
+<strong>Новое подключение</strong>
+<p>Ссылка будет действовать ограниченное время.</p>
+<button onclick="createRequest()">Создать запрос</button>
+<div class="status" id="status">Ожидание создания запроса</div>
+</section>
+<footer>CONNECT · 2026</footer>
+</main>
+<script>
+function createRequest(){
+ const code=crypto.randomUUID();
+ const url=location.origin+location.pathname+"?request="+code;
+ document.getElementById("status").textContent="Запрос создан. Ссылка готова.";
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(url).then(()=>{
+   document.getElementById("status").textContent="Ссылка скопирована. Пока это демонстрационный запрос.";
+  }).catch(()=>{});
+ }
+}
+</script>
+</body>
+</html>
